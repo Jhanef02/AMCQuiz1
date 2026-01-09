@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp( // #1 Main app wrapper: starts the app and applies Material design, theme, and home screen
+    title: 'Week 1 - All 8 Widgets',
+    theme: ThemeData(primarySwatch: Colors.teal),
+    home: const HomeScreen(),
+  );
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold( // #2 Basic page layout: holds the app bar and main screen content
+    appBar: AppBar( // #3 Top bar of the app that shows the screen title
+      title: const Text('All Widgets'),
+    ),
+    body: Center( // #7 Keeps the content centered on the screen
+      child: Container( // #8 Wraps content with padding and controls spacing
+        padding: const EdgeInsets.all(20),
+        child: Column( // #6 Stacks widgets vertically from top to bottom
+          children: [
+            Row( // #5 Places widgets side by side horizontally
+              children: [
+                const Icon(Icons.star),
+                const Text('Flutter'), // #4 Shows the word "Flutter" as text on the screen
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
